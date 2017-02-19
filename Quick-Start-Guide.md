@@ -59,3 +59,6 @@ window.write(0,4, fg(Color.blue), "test", fg(Color.green), 5); //will be "test" 
 ```
 
 Now you should have an understanding of how colors are specified. **Nice work 👍**
+
+**Notes**:
+- Having a color as the last argument will not affect the arguments. Only colors before arguments gets applied to the arguments.
