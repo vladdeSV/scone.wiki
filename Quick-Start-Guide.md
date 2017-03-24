@@ -4,6 +4,7 @@ _The Essential Guide to scone_
 #### Table of Content
 * [Show text](#write-to-the-console)
 * [Colors](#displaying-colors)
+* [Input](#getting-input)
 
 ---
 
@@ -71,3 +72,60 @@ Now you should have an understanding of how colors are specified. **Nice work ü
 
 **Notes**:
 - Having a color as the last argument will not affect the arguments. Only colors before arguments gets applied to the arguments.
+
+---
+
+## Getting input
+To get input from the user, the method `getInputs()` needs to be called. This returns an array of the `InputEvent`s since the last call.
+
+A input event has the following methods:
+
+```d
+SK key()
+bool pressed()
+bool hasControlKey(SCK ck)
+SCK controlKey()
+```
+
+* `key()` returns the enum SK, which holds all available keys.
+* `pressed()` returns true if the key is pressed, false if released. **POSIX**: will only return key-_presses_.
+* `hasControlKey(ck)` returns true if the current control keys are being held down. **POSIX**: Does not function properly
+* `controlKey()` returns the enum SCK, which holds all available control keys.
+
+**BE WARNED**: User input is still a bit unstable, and the same key press may return different keys depending on the operating systems. On POSIX, only key down events will be recorded. However, ordinary ASCII should be stable.
+
+To give an example of how input could be retrieved:
+
+```d
+import scone;
+import std.stdio : writeln;
+
+void main()
+{
+    bool run = true;
+
+    while(run)
+    {
+        foreach(input; window.getInputs())
+        {
+            //NOTE: Without a ^C handler you cannot quit the program (unless you taskmanager or SIGKILL it)
+
+            //^C (Ctrl + C) or Escape
+            if(input.key == SK.c && input.hasControlKey(SCK.ctrl) || input.key == SK.escape)
+            {
+                run = false;
+                break;
+            }
+
+            writeln(input.key, ", ", input.controlKey, ", ", input.pressed);
+        }
+    }
+}
+```
+
+Now you know how to retrieve inputs from the user! **Great üëç**
+
+**Notes**:
+- Input works best for Windows applications.
+- For POSIX, keep to simple ASCII characters (`a-Z`, `0-9`).
+- Code-wise, input is a big issue, and will probably be revised on.
