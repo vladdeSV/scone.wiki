@@ -1,9 +1,16 @@
 # The Quick "get-the-hang-of-it" Guide
+_The Essential Guide to scone_
 
-### Write to the console
+#### Table of Content
+* [Show text](#write-to-the-console)
+* [Colors](#displaying-colors)
+
+---
+
+## Write to the console
 Displaying things on the window, three methods must be used, namely:
 
-0. `clear()`
+1. `clear()`
 0. `write(x,y,args...)`
 0. `print()`
 
@@ -31,7 +38,9 @@ Now you should have basic knowledge of how an application might look like. **Kud
 - It is very important to understand that nothing gets written to the window until `print()` is called. Neither `clear()` or `write(x,y,args...)` affect the windo until `print()`. This is due to the program only changing the cells which have been modified since the last `print()` call.
 - This program will run forever, and the only way to exit is by force-quitting the application. This is **NOT** recommended, as the console/terminal might stay in an unusable state.
 
-### Displaying colors
+---
+
+## Displaying colors
 To display an argument in a certain color, certain parameters are required to be inputted into the `write(x,y,args...)` method. These parameters are as following:
 - fg(color) *(short for __foreground__)*
 - bg(color) *(short for __background__)*
