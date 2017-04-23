@@ -2,7 +2,7 @@
 _The Essential Guide to scone_
 
 #### Table of Content
-* [Show text](#write-to-the-console)
+* [Text](#write-to-the-console)
 * [Colors](#displaying-colors)
 * [Input](#getting-input)
 
@@ -37,7 +37,7 @@ Now you should have basic knowledge of how an application might look like. **Kud
 
 **Notes**
 - It is very important to understand that nothing gets written to the window until `print()` is called. Neither `clear()` or `write(x,y,args...)` affect the windo until `print()`. This is due to the program only changing the cells which have been modified since the last `print()` call.
-- This program will run forever, and the only way to exit is by force-quitting the application. This is **NOT** recommended, as the console/terminal might stay in an unusable state.
+- This program will run forever, and the only way to exit is by force-quitting the application. This is **NOT** recommended, as the console/terminal might remain in an unusable state.
 
 ---
 
@@ -71,7 +71,7 @@ window.write(0,4, fg(Color.blue), "test", fg(Color.green), 5); //will be "test" 
 Now you should have an understanding of how colors are specified. **Nice work 👍**
 
 **Notes**:
-- Having a color as the last argument will not affect the arguments. Only colors before arguments gets applied to the arguments.
+- Having a color as the last argument will not affect the arguments. Only colors before arguments gets applied.
 
 ---
 
@@ -81,18 +81,22 @@ To get input from the user, the method `getInputs()` needs to be called. This re
 A input event has the following methods:
 
 ```d
-SK key()
-bool pressed()
-bool hasControlKey(SCK ck)
-SCK controlKey()
+SK key();
+bool pressed();
+bool hasControlKey(SCK ck);
+SCK controlKey();
 ```
 
-* `key()` returns the enum SK, which holds all available keys.
-* `pressed()` returns true if the key is pressed, false if released. **POSIX**: will only return key-_presses_.
-* `hasControlKey(ck)` returns true if the current control keys are being held down. **POSIX**: Does not function properly
+* `key()` returns the enum SK (which holds all available keys).
+* `pressed()` returns true if the key is pressed, false if released.
+* `hasControlKey(ck)` returns true if the current control keys are being held down.
 * `controlKey()` returns the enum SCK, which holds all available control keys.
 
-**BE WARNED**: User input is still a bit unstable, and the same key press may return different keys depending on the operating systems. On POSIX, only key down events will be recorded. However, ordinary ASCII should be stable.
+**WARNING, POSIX**:
+POSIX has some limitations compared to Windows:
+* Input is a bit unstable, and the same key press may return different keys depending on the operating systems. This can be resolved by putting a `input_sequences` file in the program directory. **TODO: more on this later**
+* Only **key down** events will be recorded.
+* Only the last control key pressed will be recorded.
 
 To give an example of how input could be retrieved:
 
@@ -126,6 +130,4 @@ void main()
 Now you know how to retrieve inputs from the user! **Great 👍**
 
 **Notes**:
-- Input works best for Windows applications.
-- For POSIX, keep to simple ASCII characters (`a-Z`, `0-9`).
-- Code-wise, input is a big issue, and will probably be revised on.
+- For POSIX, keep to simple ASCII characters (`a-Z`, `0-9`) for best results.
