@@ -32,8 +32,6 @@ Now you should have basic knowledge of how an application might look like. **Kud
 - It is very important to understand that nothing gets written to the window until `print()` is called. Neither `clear()` or `write(x,y,args...)` affect the windo until `print()`. This is due to the program only changing the cells which have been modified since the last `print()` call.
 - This program will run forever, and the only way to exit is by force-quitting the application. This is **NOT** recommended, as the console/terminal might remain in an unusable state.
 
----
-
 ## Displaying colors
 To display an argument in a certain color, certain parameters are required to be inputted into the `write(x,y,args...)` method. These parameters are as following:
 - fg(color) *(short for __foreground__)*
@@ -70,9 +68,6 @@ Now you should have an understanding of how colors are specified. **Nice work ðŸ
 
 # Input
 Allow the user to interact with your program. This is easy!
-
-#### Table of Content
-* [Input](#getting-input)
 
 ## Getting input
 To get input from the user, the method `getInputs()` needs to be called. This returns an array of the `InputEvent`s since the last call.
