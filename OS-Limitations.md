@@ -30,3 +30,18 @@ A whole crap-ton of hokus pokus, magic, and prayer.
 - Only key-**presses** are registered via the terminal (not key-**releases**).
 - `InputEvent`s only store **one** control-key (last control-key pressed) per input.
 - If multiple keys are pressed at the same time, sometimes none get registered.
+- Not all keys are available everywhere, as the inputs differ from machine to machine.
+
+Due to how inputs work in the terminal, an input is sent as a sequence of bytes. These sequences are different on different distributions.
+
+Is is possible to manually bind an input sequence to an input. This is done by entering a specifically formatted line into a file `input_sequences.scone` in the same directory as the executable. The lines must follow this syntax:
+
+```
+# in file 'input_sequences.scone' at binary directory
+<key (SK.**key**)> \t <control-key> \t <sequence>
+
+# examples
+key_2	none	50
+a	shift	65
+down	none	27,91,66
+```
