@@ -86,11 +86,8 @@ SCK controlKey();
 * `hasControlKey(ck)` returns true if the current control keys are being held down.
 * `controlKey()` returns the enum SCK, which holds all available control keys.
 
-**WARNING, POSIX**:
-POSIX has some limitations compared to Windows:
-* Input is a bit unstable, and the same key press may return different keys depending on the operating systems. This can be resolved by putting a `input_sequences` file in the program directory. **TODO: more on this later**
-* Only **key down** events will be recorded.
-* Only the last control key pressed will be recorded.
+### WARNING (POSIX)
+Please take a look at the [[differences between Windows and POSIX-systems|os-limitations]], as there are some limitations to POSIX.
 
 To give an example of how input could be retrieved:
 
