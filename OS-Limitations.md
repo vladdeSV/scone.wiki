@@ -38,7 +38,7 @@ Is is possible to manually bind an input sequence to an input. This is done by e
 
 ```
 # in file 'input_sequences.scone' at binary directory
-<key (SK.**key**)> \t <control-key> \t <sequence>
+SK-key<tab>control-key<tab>ascii-code-sequence
 
 # examples
 key_2	none	50
