@@ -1,4 +1,4 @@
-### Simple Console (scone 🍞) is a quick and easy library to create cross-platform CLI applications.
+### Simple Console (🍞 scone) is a quick and easy library to create cross-platform CLI applications.
 
 **scone** acts as a gateway to the console/terminal. Setting up a project with **scone** is easy! Take a look at the following example
 
@@ -7,7 +7,7 @@ import scone;
 
 void main()
 {
-    //resize the windo
+    //resize the window
     window.resize(50, 15);
     //set the title
     window.title = "Quick guide!";
@@ -24,7 +24,11 @@ void main()
         //write information about key-press
         window.write
         (
+            //set x- and y position
             2,2,
+            //define foreground color for upcoming text
+            fg(Color.yellow),
+            //write the key pressed and control-key
             input.key, ", ",
             input.controlKey
         );
