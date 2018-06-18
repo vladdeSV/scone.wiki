@@ -1,7 +1,7 @@
 # Limitations of Different Operating Systems
 **tl;dr:** windows = fast & good input, posix = sometimes slow & limited input.
 
-`scone` is cross-platform, meaning it will work on both Windows and POSIX (Linux-based, such as Ubuntu and macOS). However there are some differences between the platforms. As a developer it is good practice to know what differs the OS versions. Let's take a look at the differences!
+**scone** is cross-platform, meaning it will work on both Windows and POSIX (Linux-based, such as Ubuntu and macOS). However there are some differences between the platforms. As a developer it is good practice to know what differs the OS versions. Let's take a look at the differences!
 
 ## Output
 `window.write(x,y, ...);` and `window.print();`
