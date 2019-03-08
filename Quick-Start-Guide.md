@@ -86,6 +86,9 @@ SCK controlKey();
 * `hasControlKey(ck)` returns true if the current control keys are being held down.
 * `controlKey()` returns the enum SCK, which holds all available control keys.
 
+### ⚠ POSIX
+Please take a look at the [[differences between Windows and POSIX-systems|os-limitations]], as there are some limitations to POSIX.
+
 To give an example of how input could be retrieved:
 
 ```d
@@ -114,7 +117,6 @@ void main()
     }
 }
 ```
-
 
 Now you know how to retrieve inputs from the user! **Great 👍**
 
