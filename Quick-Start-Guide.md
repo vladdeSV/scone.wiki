@@ -43,16 +43,16 @@ Quick introduction:
 
 ```d
 fg(Color.blue); //blue foreground color
-fg(Color.blue_dark); //dark blue foreground color
+fg(Color.blueDark); //dark blue foreground color
 
 bg(Color.red); //red background color
-bg(Color.red_dark); //dark red background color
+bg(Color.redDark); //dark red background color
 ```
 
 To use these with `write(x,y,args...)`, all arguments followed by colors will have that color. Another example:
 
 ```d
-window.write(0,0, "test1"); //will be written with default colors (fg(Color.white_dark), bg(Color.black_dark))
+window.write(0,0, "test1"); //will be written with default colors (fg(Color.whiteDark), bg(Color.blackDark))
 window.write(0,1, fg(Color.red), "test2"); //will be red text and default background
 window.write(0,2, fg(Color.red), bg(Color.white), "test3"); //will be red text and white background
 window.write(0,3, bg(Color.red), "test4"); //will be default color text and red background
