@@ -3,26 +3,29 @@
 
 **scone** is cross-platform, meaning it will work on both Windows and POSIX (Linux-based, such as Ubuntu and macOS). However there are some differences between the platforms. As a developer it is good practice to know what differs the OS versions. Let's take a look at the differences!
 
-## Output
-`window.write(x,y, ...);` and `window.print();`
+## `window.print();`
 
-#### Windows
+**Windows**
+
 Uses the Windows Console API, resulting in fast output performance.
 
-#### POSIX
+**POSIX**
+
 Uses `setCursor(x,y)` and `writeln(...)` combined with ANSI escape sequences, resulting in varied performance.
 
 `print();` works by looking looking at each line of the window, and determining what lines have been modified. For each modified line, `setCursor(x,y);` is called (_where `y` is the line which is modified, and `x` is at the first modified cell_), and then all characters gets written to the terminal.
 
 Unfortunately there are no real advice to speed up draw time, other than limiting the amount of times `print();` is called.
 
-## Input
-`window.getInputs();` and `struct InputEvent {...}`
+## `window.getInputs();`
+...and `struct InputEvent {...}`
 
-#### Windows
+**Windows**
+
 Uses the Windows Console API, resulting in proper key press/release and support for multiple control-keys in each press.
 
-#### POSIX
+**POSIX**
+
 A whole crap-ton of hokus pokus, magic, and prayer.
 
 ##### YOU SHOULD DEFINITELY READ THIS IF YOU DO PLAN TO DO CROSS-PLATFORM
@@ -45,3 +48,18 @@ key_2	none	50
 a	shift	65
 down	none	27,91,66
 ```
+
+### `window.resize(x,y)`
+
+**Windows**
+
+The console has a minimum *buffer* size, so if setting the window size so something too small will have no effect. The minimum size is dependent on the system.
+
+**POSIX**
+
+Resizing the terminal might be disabled or unavailable for your terminal emulator.
+
+On macOS, the following terminals are tested and not resizable:
+* **iTerm2** - Preferences → Profiles → <profile> → Terminal → untick "Disable session-initiated window resizing"
+* **Hyper** - See bug https://github.com/zeit/hyper/issues/1788
+* **Visual Studio Code _Integrated Terminal_** - Not possible to resize
